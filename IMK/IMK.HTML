@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayam Geprek Buk Maya</title>
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Fredoka:wght@500;700&family=Rubik+Wet+Paint&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #000;
+  --grey: #d9d9d9;
+  --maroon: #7a0000;
+  --olive: #7f9700;
+  --green: #00b000;
+  --gold: #a87800;
+  --ftr1: #a39c00;
+  --cream: #f0e8e6;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  background: #e9e9e9;
+  font-family: 'Fredoka', 'Trebuchet MS', sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+#app {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #fff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  color: #000;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+header .t {
+  flex: 1;
+  line-height: 1.15;
+  font-size: 19px;
+}
+
+header .t small {
+  display: block;
+  font-size: 14px;
+}
+
+.burger {
+  background: #fff;
+  border: 0;
+  width: 46px;
+  height: 46px;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.burger i {
+  display: block;
+  height: 6px;
+  background: #000;
+  border-radius: 3px;
+}
+
+main {
+  flex: 1;
+  padding: 16px 14px 24px;
+}
+
+nav.bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  background: var(--olive);
+  padding: 8px 2px;
+  margin-top: auto;
+}
+
+nav.bar button {
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 15px;
+  text-align: center;
+  cursor: pointer;
+  color: #000;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+nav.bar svg {
+  width: 48px;
+  height: 48px;
+}
+
+.box {
+  background: var(--grey);
+  border: 2px solid #2a0a0a;
+  padding: 10px;
+  margin-bottom: 22px;
+}
+
+.lbl {
+  background: var(--maroon);
+  color: #fff;
+  padding: 12px;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  border: 0;
+  font-family: inherit;
+  width: 100%;
+  text-align: left;
+}
+
+.lbl.c {
+  justify-content: center;
+  text-align: center;
+}
+
+.big {
+  font-family: 'Chango', sans-serif;
+  font-size: 62px;
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 400;
+}
+
+.desc {
+  background: var(--grey);
+  padding: 10px;
+  font-size: 18px;
+  line-height: 1.45;
+  text-shadow: 2px 3px 5px rgba(0, 0, 0, .35);
+  box-shadow: 0 0 6px #aaa;
+  margin-top: 20px;
+}
+
+.contact {
+  background: var(--ftr1);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 8px;
+  padding: 20px 14px;
+  font-size: 14px;
+  margin-top: auto;
+}
+
+.contact a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #000;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.contact svg {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+
+.banner {
+  background: linear-gradient(135deg, #ffd400, #ff8a00 55%, #ff3d00);
+  border: 1px solid #ccc;
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 15px;
+  color: #a30000;
+  margin-bottom: 18px;
+}
+
+.banner ul {
+  margin: 0;
+  padding-left: 14px;
+  list-style: square;
+  color: #fff;
+  text-shadow: 1px 1px #a30000;
+  font-size: 14px;
+}
+
+.banner .pic {
+  font-size: 46px;
+  line-height: 1;
+}
+
+.field,
+.search {
+  background: var(--grey);
+  border: 0;
+  padding: 16px;
+  font: inherit;
+  font-size: 18px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 18px;
+}
+
+.tabs button {
+  background: var(--grey);
+  border: 0;
+  font: inherit;
+  font-size: 15px;
+  padding: 14px 16px;
+  cursor: pointer;
+  flex: 1;
+  white-space: nowrap;
+}
+
+.tabs button.on {
+  background: var(--maroon);
+  color: #fff;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--grey);
+  border: 2px solid #000;
+  padding: 8px;
+  margin-bottom: 34px;
+  font-size: 21px;
+}
+
+.item .ph {
+  width: 84px;
+  height: 84px;
+  background: #fff8f8;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  flex: none;
+}
+
+.item .nm {
+  flex: 1;
+  line-height: 1.2;
+}
+
+.item .act {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item .act span,
+.item .act button {
+  background: #fff;
+  border: 0;
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 18px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.item .act span.x {
+  color: #a00;
+}
+
+.cream {
+  background: var(--cream);
+  border: 2px solid #000;
+  padding: 16px 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 17px;
+}
+
+.row label {
+  flex: 0 0 42%;
+}
+
+.row input,
+.row select {
+  flex: 1;
+  min-width: 0;
+  background: var(--grey);
+  border: 2px solid #4a1010;
+  padding: 14px 8px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.btn {
+  background: var(--grey);
+  border: 0;
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 20px;
+  cursor: pointer;
+  float: right;
+}
+
+.list {
+  font-size: 20px;
+  line-height: 1.7;
+  margin: 6px 0 0;
+  padding-left: 4px;
+}
+
+.ph-img {
+  height: 200px;
+  background: #c9c9c9;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 15px;
+  padding: 10px;
+}
+
+.hem {
+  font-family: 'Rubik Wet Paint', 'Fredoka', sans-serif;
+  font-weight: 400;
+}
+
+.promo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 19px;
+}
+
+.promo .mb {
+  background: var(--maroon);
+  color: #fff;
+  border: 0;
+  font: inherit;
+  font-size: 19px;
+  padding: 12px 26px;
+  cursor: pointer;
+}
+
+.drawer {
+  position: absolute;
+  right: 0;
+  top: 68px;
+  background: #fff;
+  border: 2px solid #000;
+  z-index: 9;
+  display: none;
+  min-width: 200px;
+}
+
+.drawer.open {
+  display: block;
+}
+
+.drawer button {
+  display: block;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #ccc;
+  font: inherit;
+  font-size: 17px;
+  padding: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 90px;
+  transform: translateX(-50%);
+  background: #000;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 6px;
+  font-size: 16px;
+  display: none;
+  z-index: 20;
+  max-width: 90%;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #0050ff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 380px) {
+  .big {
+    font-size: 48px;
+  }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status"></div>
+<script>
+const MENU = [
+  { n: 'AYAM GEPREK BUK MAYA', h: 12000, k: 'makanan', e: '🍛' },
+  { n: 'AYAM GEPREK CABE HIJAU', h: 13000, k: 'makanan', e: '🥗' },
+  { n: 'ES TEH MANIS', h: 5000, k: 'minuman', e: '🧋' },
+  { n: 'ES CEKEK', h: 3000, k: 'minuman', e: '🥤' }
+];
+
+const PAKET = [
+  { n: 'PAKET AYAM GEPREK KOMPLIT', h: 11000 },
+  { n: 'PAKET AYAM GEPREK KOMPLIT + ES TEH', h: 15000 }
+];
+
+const rp = n => n.toLocaleString('id-ID');
+
+const LOGO = `<svg viewBox="0 0 100 100" width="84" height="84" aria-label="Warung Buk Ilma"><circle cx="50" cy="50" r="47" fill="#fff4dc" stroke="#d9791a" stroke-width="4"/><circle cx="50" cy="38" r="15" fill="#f4a63a"/><rect x="26" y="52" width="48" height="16" rx="6" fill="#c8481a"/><text x="50" y="82" font-size="11" text-anchor="middle" fill="#7a0000" font-family="Chango,sans-serif">BUK ILMA</text><text x="50" y="14" font-size="8" text-anchor="middle" fill="#c8481a" font-family="Fredoka">WARUNG</text></svg>`;
+
+const ic = {
+  book: `<svg viewBox="0 0 48 48" fill="none" stroke="#000" stroke-width="3"><rect x="12" y="4" width="28" height="40" rx="3"/><rect x="18" y="12" width="16" height="10"/><path d="M6 12h8M6 20h8M6 28h8M6 36h8"/></svg>`,
+  user: `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="24" cy="18" r="7"/><path d="M10 38c2-9 26-9 28 0-8 7-20 7-28 0z"/></svg>`,
+  list: `<svg viewBox="0 0 48 48"><g fill="#000"><circle cx="7" cy="12" r="4"/><circle cx="7" cy="24" r="4"/><circle cx="7" cy="36" r="4"/><rect x="15" y="9" width="30" height="6" rx="3"/><rect x="15" y="21" width="30" height="6" rx="3"/><rect x="15" y="33" width="30" height="6" rx="3"/></g></svg>`,
+  q: `<svg viewBox="0 0 48 48"><text x="24" y="42" font-size="52" font-weight="900" text-anchor="middle" font-family="Arial">?</text></svg>`,
+  wa: `<svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2.4"><circle cx="16" cy="16" r="12"/><path d="M11 10c0 7 4 11 11 11l1-3-4-2-2 1c-2-1-3-2-4-4l1-2-2-4z" fill="#000"/></svg>`,
+  fb: `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="none" stroke="#000" stroke-width="2.4"/><path d="M17 27V18h3l1-4h-4v-2c0-1 .5-2 2-2h2V6h-3c-3 0-5 2-5 5v3h-3v4h3v9z"/></svg>`,
+  ig: `<svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2.6"><rect x="3" y="3" width="26" height="26" rx="8"/><circle cx="16" cy="16" r="6"/><circle cx="24" cy="8" r="1.5" fill="#000"/></svg>`,
+  mail: `<svg viewBox="0 0 40 32" fill="none" stroke="#000" stroke-width="2.4"><rect x="2" y="3" width="36" height="26"/><path d="M2 3l18 14L38 3M2 29l13-14M38 29L25 15"/></svg>`,
+  tel: `<svg viewBox="0 0 32 32" width="38" height="38"><path d="M7 4l5 2 1 5-3 2c2 5 5 8 9 10l2-3 5 1 2 5c-2 3-5 4-9 3-9-2-16-10-16-19 0-2 1-4 4-6z" fill="#222"/></svg>`
+};
+
+let page = 'profilAwal', pre = null, orders = [], cat = 'makanan', q = '', open = false;
+
+const HEAD = {
+  profilAwal: ['#a87800', '09.00-20.00'],
+  menu: ['#00b000', '08.00-20.00']
+};
+
+function header() {
+  const [bg, jam] = HEAD[page] || ['#7f9700', '08.00-20.00'];
+  return `<header style="background:${bg}">${LOGO.replace(/84/g, '74')}<div class="t">AYAM GEPREK<br>BUK MAYA<small>BUKA / ${jam}</small></div><button class="burger" aria-label="Menu" onclick="tg()"><i></i><i></i><i></i></button></header>
+<div class="drawer ${open ? 'open' : ''}">${[['menu', 'Deskripsi (Menu)'], ['order', 'Pemesanan'], ['profil', 'Profil'], ['online', 'Pemesanan Online'], ['bantuan', 'Bantuan'], ['profilAwal', 'Profil Ayam Geprek']].map(([p, l]) => `<button onclick="go('${p}')">${l}</button>`).join('')}</div>`;
+}
+
+function navbar() {
+  const b = (p, i, l) => `<button onclick="go('${p}')" aria-label="${l}">${i}${page === 'menu' ? l : ''}</button>`;
+  return `<nav class="bar">${b('menu', LOGO.replace(/84/g, '48'), 'Deskripsi')}${b('order', ic.book, 'Pemeasana')}${b('profil', ic.user, 'Profil')}${b('online', ic.list, 'Pemesanan Online')}${b('bantuan', ic.q, 'Bantuan')}</nav>`;
+}
+
+const V = {
+  profilAwal: () => `<main><div style="text-align:right;margin-bottom:-6px">${ic.tel}</div><h1 class="big">PROFIL<br>AYAM<br>GEPREK<br>BUK MAYA</h1>
+<div class="desc">Selamat datang di Ayam Geprek Buk Maya, warung makan yang terletak di Simpang Empat Sungai Bangek, dekat lingkungan UIN Imam Bonjol Padang. Berkomitmen menyajikan hidangan yang lezat, higienis, dan terjangkau, kami menghadirkan menu ayam geprek dengan bumbu meresap dan pilihan tingkat kepedasan yang menggugah selera<br>&nbsp;Lokasi kami sangat mudah diakses oleh mahasiswa, dosen, maupun masyarakat sekitar, baik untuk makan di tempat (dine-in) maupun dibungkus (take-away).<br>kami siap memanjakan lidah Anda dengan ayam geprek krispi dan sambal spesial racikan Buk MAYA Ajak teman-temanmu mampir sekarang atau pesan langsung untuk menemani waktu santai dan nugasmu!</div></main>
+<div class="contact"><a href="https://wa.me/628082357268" target="_blank">${ic.wa}08-8235-8726 (Buk Ilma)</a><a href="#">${ic.fb}@ILMAGEPREK_2517</a><a href="#">${ic.ig}@GEPREKILMA_2517</a><a href="#">${ic.mail}@ILMAGEPREK_25172</a></div>`,
+
+  menu: () => {
+    const L = MENU.filter(m => m.k === cat && m.n.includes(q.toUpperCase()));
+    return `<main><div class="banner"><div class="pic">🐔</div><div><div style="font-size:17px">Sedia :</div><ul><li>Ayam Geprek</li><li>Fried Chicken</li><li>Ayam Kremes</li><li>Ayam Penyet</li><li>Lele Lalapan</li><li>Ayam Bakar</li></ul></div></div>
+<input class="search" id="q" placeholder="🔍 CARI MENU FAVORIT MU" value="${q}" oninput="q=this.value;rm()">
+<div class="tabs">${['makanan', 'minuman', 'gorengan', 'cake'].map(c => `<button class="${c === cat ? 'on' : ''}" onclick="cat='${c}';rm()">${c.toUpperCase()}</button>`).join('')}</div>
+${L.length ? L.map(m => `<div class="item"><div class="ph">${m.e}</div><div class="nm">${m.n}<br>${rp(m.h)}/PORSI</div><div class="act"><span>Tersedia</span><button onclick="pesan('${m.n}')">Pesan</button></div></div>`).join('') : '<p style="text-align:center">Menu belum tersedia di kategori ini.</p>'}</main>`;
+  },
+
+  profil: () => `<main><div class="box"><div class="lbl">${LOGO.replace(/84/g, '40')}PROFIL ISI WARUNG BUK MAYA<br>FOTO WARUNG</div><div class="ph-img">Foto warung<br>(tempel foto Street View dari Canva di sini)</div></div>
+<div class="box" style="font-weight:500;font-size:19px"><b style="font-weight:700">Nama Toko:</b><ul style="margin:4px 0 10px"><li>WARUNG AYAM GEPREK MAYA</li></ul><b style="font-weight:700">Alamat Toko:</b><ul style="margin:4px 0 10px"><li>Sungai Bangek Simpang Empat UIN IMAM BONJOL PADANG</li></ul><b style="font-weight:700">Pemilik Toko:</b><ul style="margin:4px 0 14px"><li>IBUK MAYA DAN PAK JHON</li></ul><button class="lbl c" onclick="go('profilAwal')">PROFIL AYAM GEPREK BUK MAYA</button></div>
+<div class="box"><div class="lbl c">DAFTAR PRODUK</div><ol class="list" style="list-style:none;padding:0;margin:0"><li>1. AYAM GEPREK BUK MAYA</li><li>2. AYAM GEPREK CABE HIJAU BUK MAYA</li><li>3. ES TEH BUK MAYA</li><li>4. ES CEKEK BUK MAYA</li></ol></div></main>`,
+
+  order: () => `<main><div class="cream"><div class="lbl c" style="display:inline-block;width:auto">PEMESANAN MAKANAN</div>
+<div style="height:14px"></div>
+<div class="row"><label for="f1">NAMA PEMESAN :</label><input id="f1"></div>
+<div class="row"><label for="f2">EMAIL PEMESAN :</label><input id="f2" type="email"></div>
+<div class="row"><label for="f3">ALAMAT PEMESAN :</label><input id="f3"></div>
+<div class="row"><label for="f4">BARANG YANG DIBELI :</label><select id="f4">${[...MENU, ...PAKET].map(m => `<option ${pre === m.n ? 'selected' : ''}>${m.n}</option>`).join('')}</select></div>
+<div class="row"><label for="f5">JUMLAH BARANG YANG DIBELI :</label><input id="f5" type="number" min="1" value="1"></div>
+<div class="row"><label for="f6">LEVEL KEPEDASAN :</label><select id="f6"><option>Tidak pedas</option><option>Sedang</option><option>Pedas</option><option>Extra pedas</option></select></div>
+<div class="row"><label for="f7">KATEGORI:</label><select id="f7"><option>Makanan</option><option>Minuman</option><option>Paket</option></select></div>
+<button class="btn" onclick="kirim()">PESAN</button><div style="clear:both"></div></div></main>`,
+
+  online: () => `<main><div class="box"><div class="lbl c">PEMESANAN ONLINE</div>${orders.length ? orders.map((o, i) => `<div style="background:#fff;padding:10px;margin-bottom:10px;font-size:16px">${i + 1}. <b>${o.nama}</b> — ${o.item} × ${o.jml}<br>Level: ${o.lv} · ${o.kat}<br>Alamat: ${o.al} · Total Rp ${rp(o.total)}</div>`).join('') : '<p style="font-size:17px">Belum ada pesanan. Buka menu lalu tekan Pesan.</p>'}</main>`,
+
+  bantuan: () => `<main><h1 class="hem" style="font-size:40px;margin:6px 0 0">BANTUAN &amp; PAKET HEMAT</h1><div style="font-size:14px;font-weight:500;margin-bottom:10px">PROMO KHUSUS UNTUK MAHASISWA</div>
+<div class="box hem" style="border:0"><div class="lbl" style="background:#5c0810">PROMO KHUSUS MAHASISWA</div>${PAKET.map(p => `<div class="promo"><span>• ${p.n}<br>&nbsp;&nbsp;${rp(p.h)}/PORSI</span><button class="mb hem" onclick="pesan('${p.n}')">PESAN</button></div>`).join('')}</div>
+<div class="box hem" style="border:0"><div class="lbl" style="width:75%">FORM LAPORAN</div><div class="row"><label for="l1">NAMA:</label><input id="l1" style="background:#fff;border:0"></div><div class="row"><label for="l2">LAPORAN:</label><input id="l2" style="background:#fff;border:0"></div><button class="btn" onclick="lapor()">KIRIM</button><div style="clear:both"></div></div>
+<div class="box hem" style="border:0"><div class="lbl" style="width:90%">LAPORAN BERUPA SUARA DAN WA</div><div style="display:flex;justify-content:space-between;align-items:center;font-size:18px"><a href="https://wa.me/6288273618631" target="_blank" style="color:#000;text-decoration:none">NO WHATSAAP : 088273618631</a><svg width="58" height="58" viewBox="0 0 10 10"><rect width="10" height="10" fill="#fff"/><path fill="#000" d="M0 0h3v3H0zM7 0h3v3H7zM0 7h3v3H0zM4 0h1v2H4zM4 4h2v1H4zM6 6h2v2H6zM8 5h2v1H8zM4 7h1v3H4zM1 4h2v1H1z"/></svg></div>
+<svg viewBox="0 0 240 70" width="100%" height="70" aria-hidden="true">${Array.from({ length: 48 }, (_, i) => {
+    const h = 6 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * .5)) * 52;
+    return `<rect x="${i * 5}" y="${35 - h / 2}" width="2" height="${h}" fill="#000"/>`;
+  }).join('')}</svg>
+<button class="lbl c" style="width:100%" onclick="suara()">PUTAR SUARA LAPORAN</button></div></main>`
+};
+
+function render() {
+  document.getElementById('app').innerHTML = header() + V[page]() + (page === 'profilAwal' ? '' : navbar());
+}
+
+function rm() {
+  const a = document.activeElement.id === 'q', p = document.getElementById('q')?.selectionStart;
+  render();
+  if (a) {
+    const e = document.getElementById('q');
+    e.focus();
+    e.setSelectionRange(p, p);
+  }
+}
+
+function tg() {
+  open = !open;
+  render();
+}
+
+function go(p) {
+  page = p;
+  open = false;
+  render();
+  scrollTo(0, 0);
+}
+
+function pesan(n) {
+  pre = n;
+  go('order');
+}
+
+function toast(t) {
+  const e = document.getElementById('toast');
+  e.textContent = t;
+  e.style.display = 'block';
+  clearTimeout(e._t);
+  e._t = setTimeout(() => e.style.display = 'none', 2800);
+}
+
+function kirim() {
+  const v = i => document.getElementById(i).value.trim();
+  if (!v('f1') || !v('f3') || !(+v('f5') > 0)) {
+    toast('Isi nama, alamat, dan jumlah dengan benar.');
+    return;
+  }
+  const it = [...MENU, ...PAKET].find(m => m.n === v('f4'));
+  orders.push({
+    nama: v('f1'),
+    al: v('f3'),
+    item: it.n,
+    jml: +v('f5'),
+    lv: v('f6'),
+    kat: v('f7'),
+    total: it.h * +v('f5')
+  });
+  pre = null;
+  toast('Pesanan terkirim. Terima kasih!');
+  go('online');
+}
+
+function lapor() {
+  const n = document.getElementById('l1').value.trim(), l = document.getElementById('l2').value.trim();
+  if (!n || !l) {
+    toast('Isi nama dan laporan terlebih dahulu.');
+    return;
+  }
+  window._lap = `Laporan dari ${n}. ${l}`;
+  toast('Laporan terkirim.');
+  document.getElementById('l1').value = document.getElementById('l2').value = '';
+}
+
+function suara() {
+  if (!window._lap) {
+    toast('Belum ada laporan. Kirim laporan dulu.');
+    return;
+  }
+  if ('speechSynthesis' in window) {
+    const u = new SpeechSynthesisUtterance(window._lap);
+    u.lang = 'id-ID';
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  } else {
+    toast('Perangkat tidak mendukung suara.');
+  }
+}
+
+render();
+</script>
+</body>
+</html>
